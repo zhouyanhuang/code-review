@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: so-616-user-aggregation
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+  #  datasource:
+  #    driver-class-name: com.mysql.cj.jdbc.Driver
+  #    url: jdbc:mysql://sea-pad-mysql-test.mysql.database.chinacloudapi.cn:3306/db_616_user_aggregation?serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8&useSSL=false
+  #    username: sea_pad
+  #    password: A@#4E48JaX
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/db_616_user_aggregation?serverTimezone=GMT%2B8&useUnicode=true&characterEncoding=UTF-8&useSSL=false
+    username: root
+    password: zyh123456
+    type: com.zaxxer.hikari.HikariDataSource
+    hikari:
+      connection-test-query: SELECT 1
+      connection-timeout: 30000
+      idle-timeout: 120000
+      max-lifetime: 540000
+      max-pool-size: 20
+      min-idle: 5
+      keepalive-time: 30000
+      leak-detection-threshold: 60000 #60秒连泄漏
