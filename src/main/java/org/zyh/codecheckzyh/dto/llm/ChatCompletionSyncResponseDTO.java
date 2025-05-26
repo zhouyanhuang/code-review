@@ -1,7 +1,11 @@
 package org.zyh.codecheckzyh.dto.llm;
 
+
+import lombok.Data;
+
 import java.util.List;
 
+@Data
 public class ChatCompletionSyncResponseDTO {
 
     private List<Choice> choices;
@@ -39,11 +43,5 @@ public class ChatCompletionSyncResponseDTO {
         }
     }
 
-    public List<Choice> getChoices() {
-        return choices;
-    }
 
-    public void setChoices(List<Choice> choices) {
-        this.choices = choices;
-    }
 }

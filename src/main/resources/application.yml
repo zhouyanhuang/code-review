@@ -25,3 +25,11 @@ spring:
       min-idle: 5
       keepalive-time: 30000
       leak-detection-threshold: 60000 #60秒连泄漏
+
+llm:
+  deepseek:
+    url: https://api.deepseek.com/chat/completions
+    key: ${DEEPSEEK_API_KEY:}
+  openai:
+    url: https://api.openai.com/v1/chat/completions
+    key: 123123
