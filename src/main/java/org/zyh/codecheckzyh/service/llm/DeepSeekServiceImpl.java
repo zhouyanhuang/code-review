@@ -15,9 +15,9 @@ import org.zyh.codecheckzyh.util.OkHttpUtil;
 @Service
 public class DeepSeekServiceImpl implements ILLMAi {
 
-    @Value("llm.deepseek.url")
+    @Value("${llm.deepseek.url}")
     private String url;
-    @Value("llm.deepseek.key")
+    @Value("${llm.deepseek.key}")
     private String key;
 
     private static final Logger log = LoggerFactory.getLogger(DeepSeekServiceImpl.class);

@@ -5,7 +5,6 @@ import lombok.Data;
 
 import java.util.List;
 
-@Data
 public class ChatCompletionSyncResponseDTO {
 
     private List<Choice> choices;
@@ -43,5 +42,8 @@ public class ChatCompletionSyncResponseDTO {
         }
     }
 
+    public List<Choice> getChoices() {
+        return choices;
+    }
 
 }

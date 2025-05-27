@@ -33,3 +33,12 @@ llm:
   openai:
     url: https://api.openai.com/v1/chat/completions
     key: 123123
+
+github:
+  zyh:
+    token: ${GITHUB_TOKEN:}
+
+
+webhook:
+  tal:
+    url: https://yach-oapi.zhiyinlou.com/robot/send?access_token=${WEBHOOK_ACCESS_TOKEN:}
