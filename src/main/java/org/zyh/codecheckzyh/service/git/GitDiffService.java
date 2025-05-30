@@ -27,6 +27,11 @@ public class GitDiffService {
     @Value("${github.zyh.token}")
     private String githubToken;
 
+    /**
+     * 获取diff
+     * @param gitDiffReq
+     * @return
+     */
     public String diff(GitDiffReq gitDiffReq) {
         try {
             String owner = gitDiffReq.getOwner();
@@ -79,4 +84,10 @@ public class GitDiffService {
         }
         return null;
     }
+
+
+    /**
+     * 上传github日志仓库
+     */
+
 }

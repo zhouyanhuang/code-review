@@ -15,19 +15,36 @@ package org.zyh.codecheckzyh.dto.tal;   // 解决package
  */
 public class TalWebhookReq {
     private String msgtype;
-    private Text text;
+    private Text markdown;
 
     public static class Text {
-        private String content;
+        private String title;
+        private String image;
+        private String text;
 
-        public String getContent() {
-            return content;
+        public String getTitle() {
+            return title;
         }
 
-        public void setContent(String content) {
-            this.content = content;
+        public void setTitle(String title) {
+            this.title = title;
         }
 
+        public String getImage() {
+            return image;
+        }
+
+        public void setImage(String image) {
+            this.image = image;
+        }
+
+        public String getText() {
+            return text;
+        }
+
+        public void setText(String text) {
+            this.text = text;
+        }
     }
 
     public String getMsgtype() {
@@ -38,11 +55,11 @@ public class TalWebhookReq {
         this.msgtype = msgtype;
     }
 
-    public Text getText() {
-        return text;
+    public Text getMarkdown() {
+        return markdown;
     }
 
-    public void setText(Text text) {
-        this.text = text;
+    public void setMarkdown(Text markkdown) {
+        this.markdown = markkdown;
     }
 }

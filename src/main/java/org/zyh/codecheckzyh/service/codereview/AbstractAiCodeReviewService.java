@@ -40,10 +40,10 @@ public abstract class AbstractAiCodeReviewService implements IAiCodeReviewServic
             ChatCompletionSyncResponseDTO codeReviewResult = codeReview(diff, llm);
 
             // 5. recordCodeReview -- 记录代码审核结果
-            recordCodeReview(codeReviewResult.toString());
+            recordCodeReview(codeReviewResult.toString(),  gitDiffReq);
 
             // 6. sendCodeReviewResult -- 发送代码审核结果
-            sendCodeReviewResult(codeReviewResult.getChoices().get(0).getMessage().getContent());
+            sendCodeReviewResult(codeReviewResult.getChoices().get(0).getMessage().getContent(), gitDiffReq);
 
             // 7. reportData -- 上报数据
         } catch (Exception e) {
@@ -60,7 +60,7 @@ public abstract class AbstractAiCodeReviewService implements IAiCodeReviewServic
 
     protected abstract ChatCompletionSyncResponseDTO codeReview(String diffCode, ILLMAi llm);
 
-    protected abstract void recordCodeReview(String codeReviewResult);
+    protected abstract void recordCodeReview(String codeReviewResult, GitDiffReq gitDiffReq);
 
-    protected abstract void sendCodeReviewResult(String codeReviewResult);
+    protected abstract void sendCodeReviewResult(String codeReviewResult, GitDiffReq gitDiffReq);
 }

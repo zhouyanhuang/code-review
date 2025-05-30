@@ -21,6 +21,11 @@ public class GitDiffReq {
 
     private String afterSha;
 
+    private String branch;
+
+    private String commitMsg;
+
+
     public String getOwner() {
         return owner;
     }
@@ -51,5 +56,21 @@ public class GitDiffReq {
 
     public void setBeforeSha(String beforeSha) {
         this.beforeSha = beforeSha;
+    }
+
+    public String getBranch() {
+        return branch;
+    }
+
+    public void setBranch(String branch) {
+        this.branch = branch;
+    }
+
+    public String getCommitMsg() {
+        return commitMsg;
+    }
+
+    public void setCommitMsg(String commitMsg) {
+        this.commitMsg = commitMsg;
     }
 }

@@ -77,7 +77,7 @@ public class AiCodeReviewNormalService extends AbstractAiCodeReviewService {
                         "    3. 总分：格式为“总分:XX分”（例如：总分:80分），确保可通过正则表达式 r\"总分[:：]\\s*(\\d+)分?\"） 解析出总分。\n" +
                         "    \n" +
                         "    ### 特别说明：\n" +
-                        "    整个评论要保持专业风格\n" +
+                        "    整个评论要保持professional风格\n" +
                         "    评论时请使用标准的工程术语，保持专业严谨。\n" +
                         "    评论时请：\n" +
                         "    1. 在技术点评中加入适当幽默元素\n" +
@@ -88,10 +88,10 @@ public class AiCodeReviewNormalService extends AbstractAiCodeReviewService {
                         "       - \uD83D\uDD0D 表示需要仔细检查\n" +
                         "\n" +
                         "  user_prompt: |-\n" +
-                        "    以下是某位员工向 GitLab 代码库提交的代码，请以严谨专业风格审查以下代码。\n" +
-                        "    \n" +
-                        "    代码变更内容："));
-                add(new ChatCompletionRequestDTO.Prompt("user", diffCode));
+                        "    以下是某位员工向 GitLab 代码库提交的代码，请以professional风格审查以下代码。\n" +
+                        "    " + diffCode + "\n" +
+                        "    提交历史(commits)：\n" +
+                        "    "));
             }
         });
         return chatCompletionRequest;
@@ -110,21 +110,31 @@ public class AiCodeReviewNormalService extends AbstractAiCodeReviewService {
     }
 
     @Override
-    protected void recordCodeReview(String codeReviewResult) {
+    protected void recordCodeReview(String codeReviewResult, GitDiffReq gitDiffReq) {
         log.info("AiCodeReviewNormalService recordCodeReview, codeReview result :{}", GsonUtil.toJson(codeReviewResult));
     }
 
     @Override
-    protected void sendCodeReviewResult(String codeReviewResult) {
+    protected void sendCodeReviewResult(String codeReviewResult, GitDiffReq gitDiffReq) {
         try {
             // 调用知音楼webhook
             TalWebhookReq webhookReq = new TalWebhookReq();
-            webhookReq.setMsgtype("text");
+            webhookReq.setMsgtype("markdown");
             TalWebhookReq.Text text = new TalWebhookReq.Text();
-            text.setContent(codeReviewResult);
-            webhookReq.setText(text);
+            //开头拼接提交的具体信息
+            String explain = "代码提交信息：\n" +
+                    "提交人：" + gitDiffReq.getOwner() + "\n" +
+                    "提交仓库：" + gitDiffReq.getRepo() + "\n" +
+                    "提交分支：" + gitDiffReq.getBranch() + "\n" +
+                    "提交信息：" + gitDiffReq.getCommitMsg() + "\n"
+            ;
+
+            text.setText(explain + codeReviewResult);
+            text.setTitle("代码审核结果");
+            webhookReq.setMarkdown(text);
             Response response = OkHttpUtil.talWebhookRequest(webhookUrl, webhookReq);
             if (response.isSuccessful()) {
+                log.info("AiCodeReviewNormalService sendCodeReviewResult response: {}", response.body().string());
                 log.info("AiCodeReviewNormalService sendCodeReviewResult success");
             } else {
                 log.error("AiCodeReviewNormalService sendCodeReviewResult error: {}", response.message());

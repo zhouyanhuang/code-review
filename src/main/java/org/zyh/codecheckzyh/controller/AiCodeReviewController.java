@@ -47,11 +47,16 @@ public class AiCodeReviewController {
             JsonNode repositoryNode = rootNode.get("repository");
             String owner = repositoryNode.get("owner").get("name").asText();
             String repo = repositoryNode.get("name").asText();
+            // 获取变更分支和提交信息
+            String branch = rootNode.get("ref").asText();
+            String commitMessage = rootNode.get("head_commit").get("message").asText();
             GitDiffReq gitDiffReq = new GitDiffReq();
             gitDiffReq.setOwner(owner);
             gitDiffReq.setRepo(repo);
             gitDiffReq.setBeforeSha(beforeSha);
             gitDiffReq.setAfterSha(afterSha);
+            gitDiffReq.setBranch(branch);
+            gitDiffReq.setCommitMsg(commitMessage);
             log.info("gitDiffReq:{}", GsonUtil.toJson(gitDiffReq));
             aiCodeReviewNormalService.exec(gitDiffReq);
             // 调用ai代码审核服务
