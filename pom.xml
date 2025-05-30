@@ -10,7 +10,7 @@
     </parent>
     <groupId>org.zyh</groupId>
     <artifactId>code-check-zyh</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
     <name>code-check-zyh</name>
     <description>code-check-zyh</description>
     <url/>
